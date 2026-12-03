@@ -282,7 +282,7 @@ export function StoryDeck({ report, onOpenBento, onReset }: StoryDeckProps) {
       />
 
       {/* Outer Story Deck Top Bar (excluded from PNG export) */}
-      <header className="relative z-20 flex w-full max-w-[440px] flex-col gap-2 sm:max-w-[540px] md:max-w-[680px] lg:max-w-[780px]">
+      <header className="relative z-20 flex w-full max-w-[440px] flex-col gap-1 sm:max-w-[540px] sm:gap-2 md:max-w-[680px] lg:max-w-[780px]">
         <StoryProgressBar
           total={TOTAL_SLIDES}
           current={index}
@@ -290,27 +290,27 @@ export function StoryDeck({ report, onOpenBento, onReset }: StoryDeckProps) {
           onJump={jumpTo}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-1.5 text-xs">
+          <div className="flex min-w-0 items-center gap-1.5">
             <button
               type="button"
               onClick={onReset}
-              className="border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 px-2.5 py-1 font-mono-nums text-[11px] font-bold text-[#FAF6F0] hover:bg-[#FAF6F0]/20"
+              className="border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 px-2 py-0.5 font-mono-nums text-[10px] font-bold text-[#FAF6F0] hover:bg-[#FAF6F0]/20 sm:px-2.5 sm:py-1 sm:text-[11px]"
             >
               ← NEW
             </button>
-            <span className="font-mono-nums text-[11px] font-bold text-[#C8F560]">
+            <span className="truncate font-mono-nums text-[10px] font-bold text-[#C8F560] sm:text-[11px]">
               {String(index + 1).padStart(2, "0")} / {String(TOTAL_SLIDES).padStart(2, "0")}
               {isHolding ? " · PAUSED" : ""}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
               onClick={toggleMusic}
               aria-label={musicPlaying ? "Pause background music" : "Play background music"}
-              className="inline-flex h-8 items-center gap-1 border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 px-2 font-mono-nums text-[11px] font-bold text-[#FAF6F0] hover:bg-[#FAF6F0]/20"
+              className="hidden h-7 items-center gap-1 border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 px-2 font-mono-nums text-[10px] font-bold text-[#FAF6F0] hover:bg-[#FAF6F0]/20 sm:inline-flex sm:h-8 sm:text-[11px]"
             >
               {musicPlaying ? (
                 <MusicNotesSimple className="h-3.5 w-3.5 text-[#FF7EB6]" weight="fill" aria-hidden />
@@ -327,7 +327,7 @@ export function StoryDeck({ report, onOpenBento, onReset }: StoryDeckProps) {
                 setPaused((p) => !p);
               }}
               aria-label={paused ? "Resume story" : "Pause story"}
-              className="inline-flex h-8 w-8 items-center justify-center border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 text-[#FAF6F0] hover:bg-[#FAF6F0]/20"
+              className="inline-flex h-7 w-7 items-center justify-center border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 text-[#FAF6F0] hover:bg-[#FAF6F0]/20 sm:h-8 sm:w-8"
             >
               {paused ? (
                 <Play className="h-3.5 w-3.5" weight="fill" aria-hidden />
@@ -340,7 +340,7 @@ export function StoryDeck({ report, onOpenBento, onReset }: StoryDeckProps) {
               type="button"
               onClick={toggleSound}
               aria-label={soundEnabled ? "Mute audio" : "Enable audio"}
-              className="inline-flex h-8 w-8 items-center justify-center border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 text-[#FAF6F0] hover:bg-[#FAF6F0]/20"
+              className="hidden h-7 w-7 items-center justify-center border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 text-[#FAF6F0] hover:bg-[#FAF6F0]/20 sm:inline-flex sm:h-8 sm:w-8"
             >
               {soundEnabled ? (
                 <SpeakerHigh className="h-3.5 w-3.5 text-[#C8F560]" aria-hidden />
@@ -354,7 +354,7 @@ export function StoryDeck({ report, onOpenBento, onReset }: StoryDeckProps) {
               size="sm"
               variant="outline"
               onClick={onOpenBento}
-              className="h-8 gap-1 rounded-none border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 px-2.5 font-mono-nums text-[11px] font-bold uppercase text-[#FAF6F0] hover:bg-[#FAF6F0]/20"
+              className="h-7 gap-1 rounded-none border border-[#FAF6F0]/35 bg-[#FAF6F0]/10 px-2 font-mono-nums text-[10px] font-bold uppercase text-[#FAF6F0] hover:bg-[#FAF6F0]/20 sm:h-8 sm:px-2.5 sm:text-[11px]"
             >
               <SquaresFour className="h-3.5 w-3.5" aria-hidden />
               Board

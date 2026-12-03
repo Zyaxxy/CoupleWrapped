@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { MusicProvider, useMusic } from "@/lib/music";
 import { SoundProvider } from "@/lib/sound";
@@ -133,8 +134,8 @@ function AppShell() {
           onNewUpload={resetAll}
         />
       )}
-      {typeof window !== "undefined" &&
-        window.location.hostname.endsWith("vercel.app") && <Analytics />}
+      <Analytics />
+      <SpeedInsights />
     </>
   );
 }

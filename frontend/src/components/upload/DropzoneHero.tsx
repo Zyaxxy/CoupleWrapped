@@ -69,35 +69,33 @@ export function DropzoneHero({
         className="y2k-halftone pointer-events-none absolute right-0 top-0 h-64 w-64 opacity-50"
       />
 
-      <header className="page-shell relative z-10 flex flex-wrap items-center justify-between gap-3 py-4">
-        <div className="flex items-center gap-3">
-          <span className="y2k-box-sm inline-flex h-10 w-10 items-center justify-center bg-[#FF7EB6]">
-            <PixelSticker kind="heart" color="#FAF6F0" size={24} animateFloat={false} />
+      <header className="page-shell relative z-10 flex items-center justify-between gap-2 py-2 sm:gap-3 sm:py-4">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <span className="y2k-box-sm inline-flex h-8 w-8 shrink-0 items-center justify-center bg-[#FF7EB6] sm:h-10 sm:w-10">
+            <PixelSticker kind="heart" color="#FAF6F0" size={18} animateFloat={false} />
           </span>
-          <div>
-            <span className="font-display text-xl font-extrabold uppercase tracking-tight text-[#16141A] sm:text-2xl">
+          <div className="min-w-0">
+            <span className="block truncate font-display text-base font-extrabold uppercase tracking-tight text-[#16141A] sm:text-2xl">
               Couple Wrapped
-            </span>
-            <span className="ml-2 hidden border-2 border-[#16141A] bg-[#FFE156] px-2 py-0.5 font-mono-nums text-[10px] font-bold uppercase tracking-widest sm:inline-block">
-              Y2K SCRAPBOOK
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={toggleMusic}
-            className="y2k-btn h-9 gap-1.5 rounded-none bg-[#FAF6F0] px-3 text-xs font-bold text-[#16141A] hover:bg-[#FFE156]"
+            aria-label={musicPlaying ? "Pause music" : "Play music"}
+            className="y2k-btn h-8 gap-1.5 rounded-none bg-[#FAF6F0] px-2 text-[11px] font-bold text-[#16141A] hover:bg-[#FFE156] sm:h-9 sm:px-3 sm:text-xs"
           >
             {musicPlaying ? (
               <MusicNotesSimple className="h-4 w-4" weight="fill" aria-hidden />
             ) : (
               <MusicNote className="h-4 w-4" aria-hidden />
             )}
-            <span>{musicPlaying ? "MUSIC ON" : "PLAY MUSIC"}</span>
+            <span className="hidden sm:inline">{musicPlaying ? "MUSIC ON" : "PLAY MUSIC"}</span>
           </Button>
 
           <Button
@@ -106,7 +104,7 @@ export function DropzoneHero({
             size="sm"
             onClick={toggleSound}
             aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
-            className="y2k-btn h-9 rounded-none bg-[#FAF6F0] px-2.5 text-xs text-[#16141A] hover:bg-[#C8F560]"
+            className="y2k-btn h-8 rounded-none bg-[#FAF6F0] px-2 text-xs text-[#16141A] hover:bg-[#C8F560] sm:h-9 sm:px-2.5"
           >
             {soundEnabled ? (
               <SpeakerHigh className="h-4 w-4" aria-hidden />
@@ -120,9 +118,10 @@ export function DropzoneHero({
             variant="outline"
             size="sm"
             onClick={() => openGuide("whatsapp")}
-            className="y2k-btn h-9 rounded-none bg-[#8EA8FF] px-3.5 font-mono-nums text-xs font-bold uppercase text-[#16141A] hover:bg-[#a6bcff]"
+            className="y2k-btn h-8 rounded-none bg-[#8EA8FF] px-2 font-mono-nums text-[11px] font-bold uppercase text-[#16141A] hover:bg-[#a6bcff] sm:h-9 sm:px-3.5 sm:text-xs"
           >
-            How to Export
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">How to Export</span>
           </Button>
         </div>
       </header>
@@ -137,23 +136,29 @@ export function DropzoneHero({
           </div>
 
           <div className="relative">
-            <h1 className="font-display text-phi-hero font-extrabold tracking-tight text-[#16141A]">
-              Your year of{" "}
-              <span className="inline-block border-2 border-[#16141A] bg-[#FF7EB6] px-2 py-0.5 shadow-[3px_3px_0px_#16141A]">
-                2 AM texts,
-              </span>{" "}
-              &ldquo;sorrys,&rdquo; &amp; inside jokes.
+            <p className="mb-2 font-mono-nums text-[11px] font-bold uppercase tracking-widest text-[#4C4652] sm:text-xs">
+              Spotify Wrapped, for a couple
+            </p>
+            <h1 className="font-display text-[clamp(2.15rem,8vw,4.25rem)] font-extrabold leading-[0.95] tracking-tight text-[#16141A]">
+              The year-in-review
+              <span className="mt-1 block">
+                for{" "}
+                <span className="inline-block border-2 border-[#16141A] bg-[#FF7EB6] px-2 py-0.5 shadow-[3px_3px_0px_#16141A]">
+                  your texts.
+                </span>
+              </span>
             </h1>
             <div className="pointer-events-none absolute -right-5 -top-5 hidden sm:block">
               <PixelSticker kind="cassette" color="#8EA8FF" accent="#FFE156" size={50} />
             </div>
           </div>
 
-          <p className="text-phi-body font-mono-nums text-sm text-[#4C4652]">
-            Drop your exported chat history from <strong className="text-[#16141A]">WhatsApp</strong>,{" "}
+          <p className="max-w-xl text-pretty font-mono-nums text-sm leading-relaxed text-[#4C4652] sm:text-base">
+            Upload a <strong className="text-[#16141A]">WhatsApp</strong>,{" "}
             <strong className="text-[#16141A]">Instagram</strong>, or{" "}
-            <strong className="text-[#16141A]">iMessage</strong> to unwrap receipts, awards &amp; 9:16
-            story cards in seconds.
+            <strong className="text-[#16141A]">iMessage</strong> export. Couple Wrapped counts who
+            texted more, your longest streak, and the words you both keep saying, then plays it as
+            saveable 9:16 story cards.
           </p>
 
           <input

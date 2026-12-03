@@ -62,7 +62,7 @@ export function MiniNowPlayingBar({
         data-interactive="true"
         data-export-ignore="true"
         className={cn(
-          "relative z-20 flex w-full items-center justify-between gap-2 border-2 px-2.5 py-1.5 transition-colors",
+          "relative z-20 flex w-full items-center justify-between gap-1.5 border-2 px-1.5 py-1 transition-colors sm:gap-2 sm:px-2.5 sm:py-1.5",
           isDark
             ? "border-[#FAF6F0]/35 bg-[#1E1A22] text-[#FAF6F0] shadow-[3px_3px_0px_#000000]"
             : "border-[#16141A] bg-[#FAF6F0] text-[#16141A] shadow-[3px_3px_0px_#16141A]",
@@ -70,7 +70,7 @@ export function MiniNowPlayingBar({
         )}
       >
         {/* Left: Cassette / Disc + Track & Match Reason */}
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => {
@@ -89,7 +89,7 @@ export function MiniNowPlayingBar({
                   : "Play music"
             }
             className={cn(
-              "relative flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#16141A] transition-transform active:translate-y-0.5",
+              "relative flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[#16141A] transition-transform active:translate-y-0.5 sm:h-8 sm:w-8",
               needsUserGesture
                 ? "animate-pulse bg-[#FFE156] text-[#16141A]"
                 : musicPlaying
@@ -99,67 +99,55 @@ export function MiniNowPlayingBar({
           >
             {musicPlaying && !needsUserGesture ? (
               isBuffering ? (
-                <Disc className="h-4 w-4 animate-spin" weight="fill" aria-hidden />
+                <Disc className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" weight="fill" aria-hidden />
               ) : (
-                <Pause className="h-4 w-4" weight="fill" aria-hidden />
+                <Pause className="h-3.5 w-3.5 sm:h-4 sm:w-4" weight="fill" aria-hidden />
               )
             ) : (
-              <Play className="h-4 w-4" weight="fill" aria-hidden />
+              <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4" weight="fill" aria-hidden />
             )}
           </button>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              {/* 4-bar Y2K equalizer */}
-              <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
-                {[0.55, 1, 0.7, 0.9].map((h, i) => (
-                  <span
-                    key={i}
-                    style={{
-                      height: musicPlaying && !needsUserGesture ? `${Math.round(h * 12)}px` : "3px",
-                      backgroundColor: currentTrack.accentColor || "#FF7EB6",
-                    }}
-                    className={cn(
-                      "w-[2.5px] transition-all duration-300",
-                      musicPlaying && !needsUserGesture && "animate-pulse",
-                    )}
-                  />
-                ))}
-              </span>
-
-              <span className="truncate font-display text-xs font-extrabold tracking-tight sm:text-[13px]">
-                {needsUserGesture
-                  ? `Tap ▶ to play ${currentTrack.title}`
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 font-mono-nums text-[10px]">
+            <span className="inline-flex h-3 shrink-0 items-end gap-[2px]" aria-hidden="true">
+              {[0.55, 1, 0.7, 0.9].map((h, i) => (
+                <span
+                  key={i}
+                  style={{
+                    height: musicPlaying && !needsUserGesture ? `${Math.round(h * 12)}px` : "3px",
+                    backgroundColor: currentTrack.accentColor || "#FF7EB6",
+                  }}
+                  className={cn(
+                    "w-[2.5px] transition-all duration-300",
+                    musicPlaying && !needsUserGesture && "animate-pulse",
+                  )}
+                />
+              ))}
+            </span>
+            <span
+              className={cn(
+                "shrink-0 px-1 font-bold uppercase",
+                isDark ? "bg-[#FAF6F0]/15 text-[#C8F560]" : "bg-[#C8F560] text-[#16141A]",
+              )}
+            >
+              {chapterLabel.split("//")[0].trim()}
+            </span>
+            <span
+              className={cn(
+                "truncate",
+                isDark ? "text-[#FAF6F0]/75" : "text-[#4C4652]",
+              )}
+            >
+              {needsUserGesture
+                ? "Tap ▶ to play"
+                : isBuffering
+                  ? "Loading…"
                   : usingSynthFallback
-                    ? `${currentTrack.title} · Lo-Fi Synth Fallback`
-                    : `${currentTrack.title} — ${currentTrack.artist}`}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5 truncate font-mono-nums text-[10px]">
-              <span
-                className={cn(
-                  "shrink-0 px-1 font-bold uppercase",
-                  isDark ? "bg-[#FAF6F0]/15 text-[#C8F560]" : "bg-[#C8F560] text-[#16141A]",
-                )}
-              >
-                {chapterLabel.split("//")[0].trim()}
-              </span>
-              <span
-                className={cn(
-                  "truncate",
-                  isDark ? "text-[#FAF6F0]/75" : "text-[#4C4652]",
-                )}
-              >
-                {needsUserGesture
-                  ? "Autoplay blocked — tap ▶ or Swap"
-                  : isBuffering
-                    ? "Loading audio…"
+                    ? "Lo-Fi synth"
                     : currentTrack.source.kind === "local"
-                      ? `Our MP3 · ${matchReason}`
+                      ? "Our MP3"
                       : matchReason}
-              </span>
-            </div>
+            </span>
           </div>
         </div>
 
@@ -238,13 +226,14 @@ export function MiniNowPlayingBar({
               playTap();
               setOpen(true);
             }}
+            aria-label="Open mixtape"
             className={cn(
               "inline-flex h-7 items-center gap-1 border-2 border-[#16141A] px-2 font-mono-nums text-[10px] font-bold uppercase transition-colors",
               "bg-[#FFE156] text-[#16141A] hover:bg-[#ffe980]",
             )}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" weight="bold" aria-hidden />
-            <span>Mixtape</span>
+            <span className="hidden sm:inline">Mixtape</span>
           </button>
         </div>
       </div>

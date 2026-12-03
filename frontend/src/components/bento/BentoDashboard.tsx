@@ -104,35 +104,37 @@ export function BentoDashboard({
         className="y2k-halftone pointer-events-none absolute right-0 top-0 h-56 w-56 opacity-45"
       />
 
-      <header className="page-shell relative z-10 flex flex-wrap items-center justify-between gap-3 py-4">
+      <header className="page-shell relative z-10 flex items-center justify-between gap-2 py-2 sm:flex-wrap sm:gap-3 sm:py-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="border-2 border-[#16141A] bg-[#C8F560] px-2.5 py-0.5 font-mono-nums text-xs font-bold uppercase shadow-[2px_2px_0px_#16141A]">
+          <div className="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
+            <span className="border-2 border-[#16141A] bg-[#C8F560] px-1.5 py-0.5 font-mono-nums text-[10px] font-bold uppercase shadow-[2px_2px_0px_#16141A] sm:px-2.5 sm:text-xs">
               {report.year_label}
             </span>
-            <span className="border-2 border-[#16141A] bg-[#FF7EB6] px-2.5 py-0.5 font-mono-nums text-xs font-bold uppercase shadow-[2px_2px_0px_#16141A]">
+            <span className="truncate border-2 border-[#16141A] bg-[#FF7EB6] px-1.5 py-0.5 font-mono-nums text-[10px] font-bold uppercase shadow-[2px_2px_0px_#16141A] sm:px-2.5 sm:text-xs">
               {report.archetype.title}
             </span>
           </div>
-          <h1 className="mt-1.5 truncate font-display text-phi-title font-extrabold tracking-tight text-[#16141A]">
-            {report.partner_a_label} &amp; {report.partner_b_label} · Scrapbook Board
+          <h1 className="mt-1 truncate font-display text-base font-extrabold tracking-tight text-[#16141A] sm:mt-1.5 sm:text-phi-title">
+            {report.partner_a_label} &amp; {report.partner_b_label}
+            <span className="hidden sm:inline"> · Scrapbook Board</span>
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:flex-wrap sm:gap-2">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={toggleMusic}
-            className="y2k-btn h-9 gap-1.5 rounded-none bg-[#FAF6F0] px-3 font-mono-nums text-xs font-bold hover:bg-[#FFE156]"
+            aria-label={musicPlaying ? "Pause music" : "Play music"}
+            className="y2k-btn h-8 gap-1.5 rounded-none bg-[#FAF6F0] px-2 font-mono-nums text-[11px] font-bold hover:bg-[#FFE156] sm:h-9 sm:px-3 sm:text-xs"
           >
             {musicPlaying ? (
               <MusicNotesSimple className="h-4 w-4" weight="fill" aria-hidden />
             ) : (
               <MusicNote className="h-4 w-4" aria-hidden />
             )}
-            <span>{musicPlaying ? "MUSIC ON" : "MUSIC"}</span>
+            <span className="hidden sm:inline">{musicPlaying ? "MUSIC ON" : "MUSIC"}</span>
           </Button>
           <Button
             type="button"
@@ -140,7 +142,7 @@ export function BentoDashboard({
             size="sm"
             onClick={toggleSound}
             aria-label={soundEnabled ? "Mute audio" : "Enable audio"}
-            className="y2k-btn h-9 rounded-none bg-[#FAF6F0] px-2.5 text-xs hover:bg-[#C8F560]"
+            className="y2k-btn hidden h-8 rounded-none bg-[#FAF6F0] px-2 text-xs hover:bg-[#C8F560] sm:inline-flex sm:h-9 sm:px-2.5"
           >
             {soundEnabled ? (
               <SpeakerHigh className="h-4 w-4" aria-hidden />
@@ -156,10 +158,11 @@ export function BentoDashboard({
               playPop();
               onReplayStory();
             }}
-            className="y2k-btn h-9 gap-1.5 rounded-none bg-[#8EA8FF] px-3.5 font-mono-nums text-xs font-bold uppercase text-[#16141A] hover:bg-[#a6bcff]"
+            aria-label="Replay story"
+            className="y2k-btn h-8 gap-1 rounded-none bg-[#8EA8FF] px-2 font-mono-nums text-[11px] font-bold uppercase text-[#16141A] hover:bg-[#a6bcff] sm:h-9 sm:gap-1.5 sm:px-3.5 sm:text-xs"
           >
             <Play className="h-3.5 w-3.5" weight="fill" aria-hidden />
-            Replay 9:16 Story
+            <span className="hidden sm:inline">Replay 9:16 Story</span>
           </Button>
           <Button
             type="button"
@@ -169,10 +172,11 @@ export function BentoDashboard({
               playTap();
               onNewUpload();
             }}
-            className="y2k-btn h-9 gap-1.5 rounded-none bg-[#FFE156] px-3.5 font-mono-nums text-xs font-bold uppercase text-[#16141A] hover:bg-[#ffe980]"
+            aria-label="New chat"
+            className="y2k-btn h-8 gap-1 rounded-none bg-[#FFE156] px-2 font-mono-nums text-[11px] font-bold uppercase text-[#16141A] hover:bg-[#ffe980] sm:h-9 sm:gap-1.5 sm:px-3.5 sm:text-xs"
           >
             <ArrowCounterClockwise className="h-3.5 w-3.5" weight="bold" aria-hidden />
-            New Chat
+            <span className="hidden sm:inline">New Chat</span>
           </Button>
         </div>
       </header>

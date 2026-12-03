@@ -78,9 +78,6 @@ export function DropzoneHero({
             <span className="block truncate font-display text-base font-extrabold uppercase tracking-tight text-[#16141A] sm:text-2xl">
               Couple Wrapped
             </span>
-            <span className="ml-2 hidden border-2 border-[#16141A] bg-[#FFE156] px-2 py-0.5 font-mono-nums text-[10px] font-bold uppercase tracking-widest sm:inline-block">
-              Y2K SCRAPBOOK
-            </span>
           </div>
         </div>
 

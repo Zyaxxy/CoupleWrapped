@@ -1,0 +1,284 @@
+@import "tailwindcss";
+@import "@fontsource/bricolage-grotesque/500.css";
+@import "@fontsource/bricolage-grotesque/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/400-italic.css";
+@import "@fontsource/space-mono/700.css";
+@import "@fontsource/space-mono/700-italic.css";
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Bricolage Grotesque", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Tactile Y2K Scrapbook Core Tokens */
+  --y2k-cream: #FAF6F0;
+  --y2k-charcoal: #18151A;
+  --y2k-ink: #16141A;
+  --y2k-lime: #C8F560;
+  --y2k-rose: #FF7EB6;
+  --y2k-butter: #FFE156;
+  --y2k-sky: #8EA8FF;
+
+  --background: #FAF6F0;
+  --foreground: #16141A;
+  --card: #FAF6F0;
+  --card-foreground: #16141A;
+  --popover: #FAF6F0;
+  --popover-foreground: #16141A;
+  --primary: #FF7EB6;
+  --primary-foreground: #16141A;
+  --secondary: #FFE156;
+  --secondary-foreground: #16141A;
+  --muted: #EFE9DF;
+  --muted-foreground: #4C4652;
+  --accent: #C8F560;
+  --accent-foreground: #16141A;
+  --destructive: #E5484D;
+  --destructive-foreground: #FAF6F0;
+  --border: #16141A;
+  --input: #16141A;
+  --ring: #16141A;
+
+  /* High-Contrast Type Scale */
+  --type-meta: 0.8125rem;
+  --type-body: 1rem;
+  --type-subhead: 1.25rem;
+  --type-title: 1.625rem;
+  --type-display: clamp(2.1rem, 4vw, 3.25rem);
+  --type-hero: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--type-body);
+    line-height: 1.45;
+    background-color: var(--y2k-cream);
+    color: var(--y2k-ink);
+    caret-color: var(--y2k-ink);
+    overflow-x: hidden;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  ::selection {
+    background-color: var(--y2k-rose);
+    color: var(--y2k-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--y2k-ink);
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(22, 20, 26, 0.35);
+    border-radius: 9999px;
+  }
+}
+
+/* Typography Roles (2 Families: Bricolage Grotesque + Space Mono) */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial-note {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-phi-meta {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+  line-height: 1.35;
+}
+
+.text-phi-body {
+  font-size: var(--type-body);
+  line-height: 1.5;
+  max-width: 65ch;
+}
+
+.text-phi-subhead {
+  font-size: var(--type-subhead);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.text-phi-title {
+  font-size: var(--type-title);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.text-phi-display {
+  font-size: var(--type-display);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.text-phi-hero {
+  font-size: var(--type-hero);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+/* Layout Shell */
+.page-shell {
+  width: 100%;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 1024px) {
+  .grid-golden {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    align-items: center;
+  }
+  .grid-golden-rev {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    align-items: start;
+  }
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+/* Risograph / SVG Grain Overlay (opacity 0.04) — Zero Gradients */
+.y2k-grain {
+  position: relative;
+}
+
+.y2k-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  z-index: 30;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle Halftone Dot Accent */
+.y2k-halftone {
+  background-image: radial-gradient(rgba(22, 20, 26, 0.14) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+.y2k-halftone-light {
+  background-image: radial-gradient(rgba(250, 246, 240, 0.14) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+/* Brutalist Hard-Bordered Tactile Surfaces */
+.y2k-box {
+  background-color: var(--y2k-cream);
+  border: 2px solid var(--y2k-ink);
+  box-shadow: 4px 4px 0px var(--y2k-ink);
+}
+
+.y2k-box-sm {
+  background-color: var(--y2k-cream);
+  border: 2px solid var(--y2k-ink);
+  box-shadow: 3px 3px 0px var(--y2k-ink);
+}
+
+.y2k-btn {
+  border: 2px solid var(--y2k-ink);
+  box-shadow: 3px 3px 0px var(--y2k-ink);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+}
+
+.y2k-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--y2k-ink);
+}
+
+.y2k-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--y2k-ink);
+}
+
+/* Thermal Receipt Torn Edge */
+.y2k-receipt-edge-top {
+  background-image: linear-gradient(135deg, #FAF6F0 50%, transparent 50%),
+    linear-gradient(225deg, #FAF6F0 50%, transparent 50%);
+  background-position: top left;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+.y2k-receipt-edge-bottom {
+  background-image: linear-gradient(315deg, transparent 50%, #FAF6F0 50%),
+    linear-gradient(45deg, transparent 50%, #FAF6F0 50%);
+  background-position: bottom left;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+/* Matte Washi Tape Strip */
+.washi-tape {
+  border: 1.5px solid rgba(22, 20, 26, 0.75);
+  box-shadow: 2px 2px 0px rgba(22, 20, 26, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "couple-wrapped-server",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "couple_wrapped_server_bg.wasm",
+    "couple_wrapped_server.js",
+    "couple_wrapped_server.d.ts"
+  ],
+  "main": "couple_wrapped_server.js",
+  "types": "couple_wrapped_server.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
